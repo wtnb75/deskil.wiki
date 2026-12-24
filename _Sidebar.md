@@ -1,8 +1,5 @@
 <!-- solo:managed -->
-**全体**
-
 - [Home](https://github.com/wtnb75/deskil/wiki/Home)
-- [opencode で使う](https://github.com/wtnb75/deskil/wiki/Usage-OpenCode)
 
 **基盤: flow**
 
@@ -21,3 +18,7 @@
 **内部**
 
 - [構成と開発](https://github.com/wtnb75/deskil/wiki/Internals-Architecture)
+
+**Claude Code 以外**
+
+- [opencode で使う](https://github.com/wtnb75/deskil/wiki/Usage-OpenCode)

@@ -1,6 +1,8 @@
 <!-- solo:managed -->
 # deskil
 
+deskil は Claude Code のプラグインです。opencode への対応も始めています。この wiki は、特に断りがなければ Claude Code で使う場合の説明です。
+
 deskil は 2 つの層でできています。
 
 - **基盤: flow** — 長い手順書になりがちなスキルの手順を、ステートマシン（`flow.toml`）として実行するエンジンです。いまのステップだけを LLM に渡し、定義は lint と dry-run で検査できます。
@@ -14,7 +16,7 @@ deskil は 2 つの層でできています。
 | flow : state-machine engine, lint, usage, timeline        |
 |        (`deskil flow ...`, skills of the deskil plugin)   |
 +-----------------------------------------------------------+
-| Claude Code / opencode                                    |
+| Claude Code (main) / opencode (support started)           |
 +-----------------------------------------------------------+
 ```
 
@@ -23,10 +25,6 @@ flow は solo がなくても使えます。solo は flow がないと動きま�
 導入手順は [README](https://github.com/wtnb75/deskil#install) にあります。
 
 ## 目次
-
-全体
-
-- [opencode で使う](https://github.com/wtnb75/deskil/wiki/Usage-OpenCode)
 
 基盤: flow
 
@@ -45,3 +43,7 @@ flow は solo がなくても使えます。solo は flow がないと動きま�
 内部
 
 - [構成と開発](https://github.com/wtnb75/deskil/wiki/Internals-Architecture)
+
+Claude Code 以外
+
+- [opencode で使う](https://github.com/wtnb75/deskil/wiki/Usage-OpenCode) — Claude Code との違いと制限

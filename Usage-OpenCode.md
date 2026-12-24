@@ -1,6 +1,8 @@
 <!-- solo:managed -->
 # opencode で使う
 
+deskil は Claude Code が基本で、opencode への対応は始めたところです。一部の機能は非対応で、実機で確かめていない部分もあります。このページは Claude Code との違いをまとめます。
+
 opencode は `.claude-plugin/` と marketplace を読みません。導入手順は [README](https://github.com/wtnb75/deskil#opencode) にあります。プラグインは [flow](https://github.com/wtnb75/deskil/wiki/Usage-Flow) の `deskil` スキル（`flow-optimize` を除く）と [solo](https://github.com/wtnb75/deskil/wiki/Usage-Solo) のスキル、ループ用のエージェントを登録します。`deskil` コマンドは別に導入します。
 
 ## `skills` 指定による代替
