@@ -33,16 +33,16 @@ opencode は `.claude-plugin/` と marketplace を読みません。導入手順
 すべてをプラグインとして入れる場合:
 
 ```
-opencode plugin add "opencode-power-pack@git+https://github.com/waybarrios/opencode-power-pack.git#v0.6.0"
+opencode plugin add github:waybarrios/opencode-power-pack
 ```
 
 選んだスキルを `~/.agents/skills` にコピーする場合:
 
 ```
-npx @waybarrios/opencode-power-pack@0.6.0 install code-review security-review
+npx @waybarrios/opencode-power-pack@latest install code-review security-review
 ```
 
-サードパーティのコードであり、opencode の既定の `build` エージェントはほぼすべてを許可します。どちらのコマンドもリリース 0.6.0（タグ `v0.6.0`）に固定しています。導入前に内容を読んでください。
+どちらのコマンドも版を固定しません。プラグインは `opencode plugin update` で更新し、コピーしたスキルは同じ `npx` コマンドをもう一度実行して更新します。サードパーティのコードであり、opencode の既定の `build` エージェントはほぼすべてを許可するので、導入前と更新前に内容を読んでください。
 
 ## solo ループ
 
@@ -64,7 +64,9 @@ npx @waybarrios/opencode-power-pack@0.6.0 install code-review security-review
 
 ## 進捗パネル
 
-同じプラグインが TUI の部品を追加し、現在のセッションと子セッション（`context.data.session.family`）の flow の run を、サイドバー（`sidebar.content`）に現在のステートと状態付きで表示します。`/deskil-panel` は同じ一覧を広い `session.panel` に開きます。ループの run も flow の run なので同じ一覧に出ます。ループ自身の記録は別には表示しません。
+同じプラグインが TUI の部品を追加し、現在のセッションと子セッション（`context.data.session.family`）の flow の run を、サイドバー（`sidebar.content`）に現在のステートと状態付きで表示します。ループの run も flow の run なので同じ一覧に出ます。ループ自身の記録は別には表示しません。
+
+`/deskil-panel` は広い `session.panel` を開きます。内容は Claude Code の [進捗パネル](https://github.com/wtnb75/deskil/wiki/Usage-Flow-Panel) と同じで、flow の全ステート、現在位置、訪問回数、次の遷移、承認待ちかどうかが分かります。エラーは RPC のメッセージをそのまま表示します。
 
 - サーバー部分は `deskil.progress` RPC を登録し、各セッション ID に `deskil flow progress --session <id> --json` を実行して結果をまとめます（`run_id` で重複を除く）。
 - 描画は OpenTUI を使うので、パッケージは `@opentui/core`、`@opentui/solid`、`solid-js` を peer dependency に挙げます。TUI 部分は Solid JSX の `tui/index.tsx` で、セッションの location で RPC を呼び、テーマの色を使うので、run の追加やステートの変化は再起動なしで反映されます。

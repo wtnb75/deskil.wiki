@@ -20,6 +20,8 @@ shared/flow/*.py                  コマンドのその他のモジュール（`
 pyproject.toml                    shared/flow/ の全モジュール（`py-modules`）と plugins/solo の flow 定義を
                                   `deskil` コマンドとしてパッケージ化する
 shared/backlog/backlog.py         バックログのツール
+shared/panel/model.ts             進捗パネルの表示内容を組み立てる共有の入口
+                                  （実体は plugins/deskil-panel/hooks/view.ts の再 export）
 plugins/<name>/
   .claude-plugin/plugin.json
   skills/                         スキル
